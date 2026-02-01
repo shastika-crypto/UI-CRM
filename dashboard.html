@@ -1,0 +1,3859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHJAYS CRM - Executive Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Enhanced Dashboard Watermark and Background Styles */
+        .dashboard-watermark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .watermark-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%236611cc;stop-opacity:0.08" /><stop offset="25%" style="stop-color:%233b82f6;stop-opacity:0.06" /><stop offset="50%" style="stop-color:%238b5cf6;stop-opacity:0.08" /><stop offset="75%" style="stop-color:%23ec4899;stop-opacity:0.06" /><stop offset="100%" style="stop-color:%23f43f5e;stop-opacity:0.08" /></linearGradient><radialGradient id="glow"><stop offset="0%" style="stop-color:%236611cc;stop-opacity:0.3" /><stop offset="100%" style="stop-color:%236611cc;stop-opacity:0" /></radialGradient></defs><rect width="1920" height="1080" fill="url(%23bg)"/><circle cx="200" cy="200" r="180" fill="url(%23glow)" opacity="0.6"/><circle cx="1720" cy="880" r="220" fill="url(%23glow)" opacity="0.4"/><circle cx="960" cy="540" r="150" fill="url(%23glow)" opacity="0.3"/><path d="M0 540 Q 480 270, 960 540 T 1920 540" stroke="url(%23glow)" stroke-width="4" fill="none" opacity="0.5"/><path d="M200 200 Q 600 100, 1000 200 T 1800 200" stroke="url(%23glow)" stroke-width="3" fill="none" opacity="0.4"/><path d="M120 880 Q 520 780, 920 880 T 1720 880" stroke="url(%23glow)" stroke-width="3" fill="none" opacity="0.4"/><circle cx="400" cy="300" r="80" fill="rgba(139, 92, 246, 0.2)"/><circle cx="1520" cy="780" r="100" fill="rgba(236, 72, 153, 0.2)"/><circle cx="800" cy="400" r="60" fill="rgba(59, 130, 246, 0.2)"/><circle cx="1200" cy="680" r="70" fill="rgba(244, 63, 94, 0.2)"/><text x="960" y="540" font-family="Arial Black, sans-serif" font-size="140" fill="rgba(255, 255, 255, 0.08)" text-anchor="middle" transform="rotate(-25 960 540)">TECHJAYS</text><text x="960" y="620" font-family="Arial Black, sans-serif" font-size="90" fill="rgba(255, 255, 255, 0.06)" text-anchor="middle" transform="rotate(-25 960 620)">CRM</text></svg>');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            animation: watermarkFloat 20s ease-in-out infinite;
+        }
+        
+        @keyframes watermarkFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.02); }
+        }
+        
+        .logo-full {
+            font-size: 0.85rem !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.1em;
+            color: #6611cc !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #6611cc, #3b82f6, #8b5cf6);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(102, 17, 204, 0.3);
+        }
+        
+        .dashboard-container {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .crm-header {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(102, 17, 204, 0.1) !important;
+        }
+        
+        .main-content {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(15px);
+        }
+        
+        /* Enhanced card styles */
+        .kpi-card, .chart-card, .highlight-card {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(102, 17, 204, 0.1) !important;
+            box-shadow: 0 8px 32px rgba(102, 17, 204, 0.1) !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        .kpi-card:hover, .chart-card:hover, .highlight-card:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 20px 40px rgba(102, 17, 204, 0.2) !important;
+            border-color: rgba(102, 17, 204, 0.3) !important;
+        }
+        
+        /* Enhanced navigation */
+        .vertical-nav {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(102, 17, 204, 0.1) !important;
+        }
+        
+        .nav-item {
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(102, 17, 204, 0.1) !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        .nav-item:hover {
+            background: rgba(102, 17, 204, 0.1) !important;
+            transform: translateX(5px) !important;
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #6611cc, #3b82f6) !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(102, 17, 204, 0.3) !important;
+        }
+        
+        /* Enhanced Ask Jays AI button */
+        .ask-jays-float {
+            background: linear-gradient(135deg, #6611cc, #3b82f6, #8b5cf6) !important;
+            box-shadow: 0 8px 25px rgba(102, 17, 204, 0.4) !important;
+            animation: pulse 2s infinite;
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            right: auto;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Welcome Section Styles */
+        .welcome-section {
+            background: linear-gradient(135deg, rgba(102, 17, 204, 0.1), rgba(139, 92, 246, 0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(102, 17, 204, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem;
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 10px 30px rgba(102, 17, 204, 0.1);
+        }
+        
+        .welcome-content {
+            text-align: center;
+        }
+        
+        .welcome-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #6611cc;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(102, 17, 204, 0.1);
+        }
+        
+        .welcome-content p {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+        
+        .snapshot-kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .welcome-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .welcome-stat {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(102, 17, 204, 0.1);
+            box-shadow: 0 4px 15px rgba(102, 17, 204, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .welcome-stat:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 17, 204, 0.2);
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6611cc, #3b82f6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .stat-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #6611cc;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+        
+        /* Highlights Section Styles */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .highlight-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(102, 17, 204, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(102, 17, 204, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 17, 204, 0.2);
+        }
+        
+        .highlight-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #6611cc;
+            margin-bottom: 1rem;
+        }
+        
+        .deal-list, .opp-list, .health-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .deal-item, .opp-item, .health-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            border: 1px solid rgba(102, 17, 204, 0.1);
+            transition: all 0.2s ease;
+        }
+        
+        .deal-item:hover, .opp-item:hover, .health-item:hover {
+            background: rgba(102, 17, 204, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .deal-name, .opp-name, .health-name {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 0.9rem;
+        }
+        
+        .deal-value, .opp-value {
+            font-weight: 700;
+            color: #6611cc;
+            font-size: 0.9rem;
+        }
+        
+        .deal-probability, .opp-status {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .deal-probability.hot, .opp-status.hot {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+        
+        .deal-probability.warm, .opp-status.warm {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+        
+        .deal-probability.cold, .opp-status.cold {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        .health-score {
+            font-weight: 700;
+            color: #6611cc;
+            font-size: 0.9rem;
+        }
+        
+        .health-status {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .health-status.excellent {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+        
+        .health-status.good {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+        
+        .health-status.fair {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+        
+        .health-status.poor {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        /* User Dropdown Styles */
+        .user-menu {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(102, 17, 204, 0.2);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(102, 17, 204, 0.2);
+            min-width: 200px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .user-menu:hover .user-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: #1f2937;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+            margin: 0.25rem;
+        }
+        
+        .dropdown-item:hover {
+            background: rgba(102, 17, 204, 0.1);
+            color: #6611cc;
+        }
+        
+        .dropdown-item i {
+            font-size: 0.9rem;
+        }
+        
+        /* Lead Stats Styles */
+        .lead-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(102, 17, 204, 0.1);
+        }
+        
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        .stat-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        /* GCP Status Styles */
+        .gcp-status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .status-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(102, 17, 204, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(102, 17, 204, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .status-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 17, 204, 0.2);
+        }
+        
+        .status-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #6611cc;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .status-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(102, 17, 204, 0.1);
+        }
+        
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        .metric-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        /* Panel Content Visibility */
+        .panel-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .panel-content.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Ensure proper stacking and isolation */
+        .main-content {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .panel-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            overflow-y: auto;
+            z-index: 1;
+        }
+        
+        .panel-content.active {
+            z-index: 2;
+        }
+        
+        /* Analytics Section Styles */
+        .analytics-section {
+            margin-bottom: 2rem;
+        }
+        
+        .analytics-section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #6611cc;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(102, 17, 204, 0.2);
+        }
+        
+        /* Table Styles */
+        .content-section {
+            margin-bottom: 2rem;
+        }
+        
+        .content-section h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        .leads-table, .deals-table, .partnership-table, .fsr-table, .client-table, .projects-table {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(102, 17, 204, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(102, 17, 204, 0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: rgba(102, 17, 204, 0.1);
+            color: #6611cc;
+            font-weight: 600;
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 2px solid rgba(102, 17, 204, 0.2);
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(102, 17, 204, 0.1);
+        }
+        
+        tr:hover {
+            background: rgba(102, 17, 204, 0.05);
+        }
+        
+        /* Badge Styles */
+        .status-badge, .partner-badge, .level-badge, .health-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-badge.hot {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        
+        .status-badge.warm {
+            background: #fffbeb;
+            color: #d97706;
+        }
+        
+        .status-badge.cold {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+        
+        .status-badge.active {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+        
+        .status-badge.pending {
+            background: #fefce8;
+            color: #ca8a04;
+        }
+        
+        .status-badge.completed {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+        
+        .partner-badge.gcp {
+            background: #f3e8ff;
+            color: #9333ea;
+        }
+        
+        .partner-badge.fsr {
+            background: #ecfdf5;
+            color: #059669;
+        }
+        
+        .level-badge.premium {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .level-badge.standard {
+            background: #e0e7ff;
+            color: #4f46e5;
+        }
+        
+        .health-badge.excellent {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .health-badge.good {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .health-badge.fair {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .health-badge.poor {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        /* Action Buttons */
+        .action-btn {
+            background: none;
+            border: none;
+            color: #6611cc;
+            cursor: pointer;
+            padding: 0.5rem;
+            margin-right: 0.25rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn:hover {
+            background: rgba(102, 17, 204, 0.1);
+            color: #5511bb;
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+    <!-- Background Watermark -->
+    <div class="dashboard-watermark">
+        <div class="watermark-pattern"></div>
+    </div>
+    <!-- Header -->
+    <header class="crm-header">
+        <div class="header-left">
+            <div class="logo">
+                <img src="https://via.placeholder.com/32x32/ffffff/2563eb?text=TJ" alt="TJ Logo" class="logo-image">
+                <div class="logo-full">
+                    <div class="logo-icon">TJ</div>
+                    TECHJAYS CRM
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search across all modules...">
+                <button class="search-btn"><i class="fas fa-filter"></i></button>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+                <div class="user-dropdown">
+                    <a href="#" onclick="logout()" class="dropdown-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HOME Panel -->
+    <div class="dashboard-container">
+        <!-- Vertical Navigation Panel -->
+        <nav class="vertical-nav">
+            <div class="nav-section">
+                <div class="nav-title">Main Panels</div>
+                <div class="nav-item active" data-panel="home">
+                    <i class="fas fa-home"></i>
+                    <span>HOME</span>
+                </div>
+                <div class="nav-item" data-panel="executive">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Executive Dashboard</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+                <div class="nav-item" data-panel="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics & Reports</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+                <div class="nav-item" data-panel="bd">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Business Development</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+                <div class="nav-item" data-panel="partnership">
+                    <i class="fas fa-handshake"></i>
+                    <span>Partnership</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+                <div class="nav-item" data-panel="client">
+                    <i class="fas fa-users"></i>
+                    <span>Client Relation</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sub-Panel Navigation -->
+        <nav class="sub-panel-nav" id="subPanelNav">
+            <!-- Dynamic sub-panels will be loaded here -->
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            <!-- HOME Panel Content -->
+            <div class="panel-content active" id="home-panel">
+                <div class="content-header">
+                    <h1>HOME</h1>
+                    <div class="content-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i>
+                            Export Report
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-cog"></i>
+                            Customize
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Snapshot KPIs -->
+                <div class="snapshot-kpis">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-value">1,247</div>
+                            <div class="kpi-label">Total Leads</div>
+                            <div class="kpi-change positive">+12.5%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-value">89</div>
+                            <div class="kpi-label">Active Deals</div>
+                            <div class="kpi-change positive">+8.3%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-value">$2.4M</div>
+                            <div class="kpi-label">Pipeline Value</div>
+                            <div class="kpi-change positive">+15.2%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-value">8.7/10</div>
+                            <div class="kpi-label">Client Health</div>
+                            <div class="kpi-change positive">+0.3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlights Section -->
+                <div class="highlights-section">
+                    <h2>Business Highlights</h2>
+                    <div class="highlights-grid">
+                        <div class="highlight-card">
+                            <h3><i class="fas fa-trophy"></i> Top 5 Deals</h3>
+                            <div class="deal-list">
+                                <div class="deal-item">
+                                    <span class="deal-name">TechCorp Migration</span>
+                                    <span class="deal-value">$150,000</span>
+                                    <span class="deal-probability">75%</span>
+                                </div>
+                                <div class="deal-item">
+                                    <span class="deal-name">Global Solutions Partnership</span>
+                                    <span class="deal-value">$120,000</span>
+                                    <span class="deal-probability">90%</span>
+                                </div>
+                                <div class="deal-item">
+                                    <span class="deal-name">AI Implementation</span>
+                                    <span class="deal-value">$95,000</span>
+                                    <span class="deal-probability">60%</span>
+                                </div>
+                                <div class="deal-item">
+                                    <span class="deal-name">Cloud Infrastructure</span>
+                                    <span class="deal-value">$75,000</span>
+                                    <span class="deal-probability">75%</span>
+                                </div>
+                                <div class="deal-item">
+                                    <span class="deal-name">Research Partnership</span>
+                                    <span class="deal-value">$50,000</span>
+                                    <span class="deal-probability">40%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <h3><i class="fas fa-rocket"></i> Top 5 Opportunities</h3>
+                            <div class="opp-list">
+                                <div class="opp-item">
+                                    <span class="opp-name">TechCorp Inc.</span>
+                                    <span class="opp-value">$180,000</span>
+                                    <span class="opp-status">Hot</span>
+                                </div>
+                                <div class="opp-item">
+                                    <span class="opp-name">Global Solutions</span>
+                                    <span class="opp-value">$120,000</span>
+                                    <span class="opp-status">Warm</span>
+                                </div>
+                                <div class="opp-item">
+                                    <span class="opp-name">Innovation Labs</span>
+                                    <span class="opp-value">$65,000</span>
+                                    <span class="opp-status">Cold</span>
+                                </div>
+                                <div class="opp-item">
+                                    <span class="opp-name">DataFlow Systems</span>
+                                    <span class="opp-value">$95,000</span>
+                                    <span class="opp-status">Warm</span>
+                                </div>
+                                <div class="opp-item">
+                                    <span class="opp-name">Fortune 500 Corp</span>
+                                    <span class="opp-value">$200,000</span>
+                                    <span class="opp-status">Hot</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <h3><i class="fas fa-chart-line"></i> Health Indicators</h3>
+                            <div class="health-list">
+                                <div class="health-item">
+                                    <span class="health-name">TechCorp Inc.</span>
+                                    <span class="health-score">9.2/10</span>
+                                    <span class="health-status">Excellent</span>
+                                </div>
+                                <div class="health-item">
+                                    <span class="health-name">Global Solutions</span>
+                                    <span class="health-score">8.8/10</span>
+                                    <span class="health-status">Good</span>
+                                </div>
+                                <div class="health-item">
+                                    <span class="health-name">DataFlow Systems</span>
+                                    <span class="health-score">9.5/10</span>
+                                    <span class="health-status">Excellent</span>
+                                </div>
+                                <div class="health-item">
+                                    <span class="health-name">Fortune 500 Corp</span>
+                                    <span class="health-score">8.1/10</span>
+                                    <span class="health-status">Good</span>
+                                </div>
+                                <div class="health-item">
+                                    <span class="health-name">Innovation Labs</span>
+                                    <span class="health-score">7.9/10</span>
+                                    <span class="health-status">Fair</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Executive Dashboard Panel -->
+            <div class="panel-content" id="executive-panel">
+                <div class="content-header">
+                    <h1>Executive Dashboard</h1>
+                    <div class="content-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i>
+                            Export Report
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-cog"></i>
+                            Customize
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Executive KPIs -->
+                <div class="executive-kpis">
+                    <div class="kpi-card">
+                        <div class="kpi-icon leads">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-value">1,247</div>
+                            <div class="kpi-label">Total Leads</div>
+                            <div class="kpi-change positive">+12.5%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon deals">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-value">89</div>
+                            <div class="kpi-label">Active Deals</div>
+                            <div class="kpi-change positive">+8.3%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon value">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-value">$2.4M</div>
+                            <div class="kpi-label">Pipeline Value</div>
+                            <div class="kpi-change positive">+15.2%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon health">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-value">8.7/10</div>
+                            <div class="kpi-label">Client Health</div>
+                            <div class="kpi-change positive">+0.3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue Trend Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Revenue Trend</h3>
+                        <div class="chart-controls">
+                            <select class="chart-filter">
+                                <option value="6months">Last 6 Months</option>
+                                <option value="1year">Last Year</option>
+                                <option value="all">All Time</option>
+                            </select>
+                            <button class="chart-action" onclick="openChartDetail('revenue')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container large">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    <div class="chart-stats">
+                        <div class="stat-label">Average Monthly Revenue</div>
+                        <div class="stat-value">$400K</div>
+                    </div>
+                </div>
+
+                <!-- Deal Pipeline Funnel Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Deal Pipeline Funnel</h3>
+                        <div class="chart-controls">
+                            <button class="chart-action" onclick="openChartDetail('pipeline')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="pipelineChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #6611cc;"></div>
+                            <span>Leads (1,247)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #3b82f6;"></div>
+                            <span>Qualified (523)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #8b5cf6;"></div>
+                            <span>Proposal (156)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ec4899;"></div>
+                            <span>Closed Won (89)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lead Conversion Rate - Line Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Lead Conversion Rate Trend</h3>
+                        <div class="chart-controls">
+                            <select class="chart-filter">
+                                <option value="6months">Last 6 Months</option>
+                                <option value="1year">Last Year</option>
+                            </select>
+                            <button class="chart-action" onclick="openChartDetail('conversion')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="conversionChart"></canvas>
+                    </div>
+                    <div class="chart-stats">
+                        <div class="stat-label">Current Conversion Rate</div>
+                        <div class="stat-value">87%</div>
+                    </div>
+                </div>
+
+                <!-- Client Health Distribution - Scatter Plot -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Client Health Distribution</h3>
+                        <div class="chart-controls">
+                            <button class="chart-action" onclick="openChartDetail('health')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="healthChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #10b981;"></div>
+                            <span>Excellent (9-10)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #3b82f6;"></div>
+                            <span>Good (7-8)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #f59e0b;"></div>
+                            <span>Fair (5-6)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ef4444;"></div>
+                            <span>Poor (0-4)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue Breakdown - Pie Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Revenue Breakdown by Service</h3>
+                        <div class="chart-controls">
+                            <button class="chart-action" onclick="openChartDetail('breakdown')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="breakdownChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #6611cc;"></div>
+                            <span>Consulting (35%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #3b82f6;"></div>
+                            <span>Implementation (26%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #8b5cf6;"></div>
+                            <span>Support (20%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ec4899;"></div>
+                            <span>Training (15%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #f43f5e;"></div>
+                            <span>Other (4%)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Client Retention Rate - Line Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Client Retention Rate</h3>
+                        <div class="chart-controls">
+                            <select class="chart-filter">
+                                <option value="6months">Last 6 Months</option>
+                                <option value="1year">Last Year</option>
+                            </select>
+                            <button class="chart-action" onclick="openChartDetail('retention')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="retentionChart"></canvas>
+                    </div>
+                    <div class="retention-summary">
+                        <div class="retention-item">
+                            <div class="retention-label">Current Retention</div>
+                            <div class="retention-value">95.7%</div>
+                        </div>
+                        <div class="retention-item">
+                            <div class="retention-label">Industry Average</div>
+                            <div class="retention-value">89%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Scatter Plot - Deal Value vs Probability -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Deal Value vs Probability Analysis</h3>
+                        <div class="chart-controls">
+                            <button class="chart-action" onclick="openChartDetail('dealanalysis')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="dealAnalysisChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #6611cc;"></div>
+                            <span>High Value Deals</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #3b82f6;"></div>
+                            <span>Medium Value Deals</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #8b5cf6;"></div>
+                            <span>Low Value Deals</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Line Chart - Revenue Growth -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Revenue Growth Trend</h3>
+                        <div class="chart-controls">
+                            <select class="chart-filter">
+                                <option value="quarterly">Quarterly</option>
+                                <option value="monthly">Monthly</option>
+                            </select>
+                            <button class="chart-action" onclick="openChartDetail('revenuegrowth')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueGrowthChart"></canvas>
+                    </div>
+                    <div class="chart-stats">
+                        <div class="stat-label">YoY Growth</div>
+                        <div class="stat-value">+23.5%</div>
+                    </div>
+                </div>
+
+                <!-- Executive Highlights -->
+                <div class="highlights-section">
+                    <h2>Executive Highlights</h2>
+                    <div class="highlights-grid">
+                        <div class="highlight-card">
+                            <h3><i class="fas fa-trophy"></i> Key Wins</h3>
+                            <ul>
+                                <li>Closed $500K deal with ABC Corp</li>
+                                <li>New partnership with Global Tech</li>
+                                <li>15% increase in lead conversion</li>
+                                <li>3 new GCP opportunities this month</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Risks</h3>
+                            <ul>
+                                <li>3 deals at risk of delay</li>
+                                <li>Client health declining in EU region</li>
+                                <li>Partnership renewal pending</li>
+                                <li>FSR engagement below target</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <h3><i class="fas fa-rocket"></i> Growth Opportunities</h3>
+                            <ul>
+                                <li>45 warm leads in pipeline</li>
+                                <li>2 new market opportunities</li>
+                                <li>Potential upsell worth $1.2M</li>
+                                <li>Expansion into healthcare sector</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Development Panel -->
+            <div class="panel-content" id="bd-panel">
+                <div class="content-header">
+                    <h1>Business Development</h1>
+                    <div class="content-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            New Lead
+                        </button>
+                        <button class="btn btn-secondary analytics-toggle" onclick="toggleBDAnalytics()">
+                            <i class="fas fa-chart-line"></i>
+                            Analytics
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- BD Analytics Section -->
+                <div id="bdAnalytics" style="display: none;">
+                    <div class="analytics-section">
+                        <h2>Business Development Analytics</h2>
+                        
+                        <!-- Lead Generation Trend -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Lead Generation Trend</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="bdLeadGenerationChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Conversion Funnel - Correct Funnel Chart -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Conversion Funnel</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="bdConversionFunnelChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Lead Sources -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Lead Sources</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="bdLeadSourcesChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Temperature Distribution -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Temperature Distribution</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="bdTemperatureChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bd-search">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search leads, deals, partnerships...">
+                        <select class="filter-select">
+                            <option value="">All Tags</option>
+                            <option value="bd">BD</option>
+                            <option value="gcp">GCP</option>
+                            <option value="wall-labs">Wall Labs</option>
+                            <option value="fsr">FSR</option>
+                        </select>
+                        <button class="search-btn"><i class="fas fa-filter"></i></button>
+                    </div>
+                </div>
+                <div id="bdContent">
+                    <!-- BD Sample Data Table -->
+                    <div class="content-section">
+                        <h3>Recent Leads</h3>
+                        <div class="leads-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Lead Name</th>
+                                        <th>Company</th>
+                                        <th>Source</th>
+                                        <th>Status</th>
+                                        <th>Value</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Smith</td>
+                                        <td>TechCorp Inc.</td>
+                                        <td>Website</td>
+                                        <td><span class="status-badge hot">Hot</span></td>
+                                        <td>$150,000</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sarah Johnson</td>
+                                        <td>Global Solutions</td>
+                                        <td>Referral</td>
+                                        <td><span class="status-badge warm">Warm</span></td>
+                                        <td>$85,000</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Michael Chen</td>
+                                        <td>Innovation Labs</td>
+                                        <td>LinkedIn</td>
+                                        <td><span class="status-badge cold">Cold</span></td>
+                                        <td>$45,000</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Active Deals</h3>
+                        <div class="deals-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Deal Name</th>
+                                        <th>Client</th>
+                                        <th>Value</th>
+                                        <th>Probability</th>
+                                        <th>Stage</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cloud Migration</td>
+                                        <td>TechCorp Inc.</td>
+                                        <td>$150,000</td>
+                                        <td>75%</td>
+                                        <td>Proposal</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>AI Implementation</td>
+                                        <td>Global Solutions</td>
+                                        <td>$120,000</td>
+                                        <td>60%</td>
+                                        <td>Negotiation</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partnership Panel -->
+            <div class="panel-content" id="partnership-panel">
+                <div class="content-header">
+                    <h1>Partnership</h1>
+                    <div class="content-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            New Partnership
+                        </button>
+                        <button class="btn btn-secondary analytics-toggle" onclick="togglePartnershipAnalytics()">
+                            <i class="fas fa-chart-line"></i>
+                            Analytics
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Partnership Analytics Section -->
+                <div id="partnershipAnalytics" style="display: none;">
+                    <div class="analytics-section">
+                        <h2>Partnership Analytics</h2>
+                        
+                        <!-- GCP Fund Status -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>GCP Fund Status</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="partnershipGcpFundChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Approval Success Rate -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Approval Success Rate</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="partnershipApprovalChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- GCP Revenue Growth -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>GCP Revenue Growth</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="partnershipRevenueChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- FSR Performance Metrics -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>FSR Performance Metrics</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="partnershipFsrChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Support Level Distribution -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Support Level Distribution</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="partnershipSupportChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Domain Expertise -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Domain Expertise</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="partnershipDomainChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- FSR Utilization -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>FSR Utilization</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="partnershipUtilizationChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="partnership-search">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search partnerships, FSRs, opportunities...">
+                        <select class="filter-select">
+                            <option value="">All Types</option>
+                            <option value="gcp">GCP</option>
+                            <option value="fsr">FSR</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="partnershipContent">
+                    <!-- Partnership Sample Data -->
+                    <div class="content-section">
+                        <h3>Active Partnerships</h3>
+                        <div class="partnership-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Partner Name</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Revenue</th>
+                                        <th>Start Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Google Cloud</td>
+                                        <td><span class="partner-badge gcp">GCP</span></td>
+                                        <td><span class="status-badge active">Active</span></td>
+                                        <td>$450,000</td>
+                                        <td>Jan 15, 2024</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Microsoft Azure</td>
+                                        <td><span class="partner-badge gcp">GCP</span></td>
+                                        <td><span class="status-badge active">Active</span></td>
+                                        <td>$320,000</td>
+                                        <td>Feb 20, 2024</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tech Solutions Inc.</td>
+                                        <td><span class="partner-badge fsr">FSR</span></td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td>$180,000</td>
+                                        <td>Mar 10, 2024</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>FSR Assignments</h3>
+                        <div class="fsr-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>FSR Name</th>
+                                        <th>Client</th>
+                                        <th>Domain</th>
+                                        <th>Level</th>
+                                        <th>Utilization</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Alex Kumar</td>
+                                        <td>TechCorp Inc.</td>
+                                        <td>Cloud Architecture</td>
+                                        <td><span class="level-badge premium">Premium</span></td>
+                                        <td>88%</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Priya Sharma</td>
+                                        <td>Global Solutions</td>
+                                        <td>Data Analytics</td>
+                                        <td><span class="level-badge standard">Standard</span></td>
+                                        <td>75%</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Relation Panel -->
+            <div class="panel-content" id="client-panel">
+                <div class="content-header">
+                    <h1>Client Relation</h1>
+                    <div class="content-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            New Client
+                        </button>
+                        <button class="btn btn-secondary analytics-toggle" onclick="toggleClientAnalytics()">
+                            <i class="fas fa-chart-line"></i>
+                            Analytics
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Client Analytics Section -->
+                <div id="clientAnalytics" style="display: none;">
+                    <div class="analytics-section">
+                        <h2>Client Relation Analytics</h2>
+                        
+                        <!-- Client Health Overview -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Client Health Overview</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="clientHealthChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Client Retention Rate -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Client Retention Rate</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="clientRetentionChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Client Satisfaction Score -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Client Satisfaction Score</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="clientSatisfactionChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Revenue by Client Tier -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Revenue by Client Tier</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="clientTierChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="client-search">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search clients, projects...">
+                        <select class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="live">Live Projects</option>
+                            <option value="completed">Completed Projects</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="clientContent">
+                    <!-- Client Relation Sample Data -->
+                    <div class="content-section">
+                        <h3>Active Clients</h3>
+                        <div class="client-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Client Name</th>
+                                        <th>Company</th>
+                                        <th>Health Score</th>
+                                        <th>Revenue</th>
+                                        <th>Since</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Robert Wilson</td>
+                                        <td>TechCorp Inc.</td>
+                                        <td><span class="health-badge excellent">9.2</span></td>
+                                        <td>$250,000</td>
+                                        <td>Jan 2023</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Lisa Anderson</td>
+                                        <td>Global Solutions</td>
+                                        <td><span class="health-badge good">7.8</span></td>
+                                        <td>$180,000</td>
+                                        <td>Mar 2023</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>David Martinez</td>
+                                        <td>Innovation Labs</td>
+                                        <td><span class="health-badge fair">6.1</span></td>
+                                        <td>$95,000</td>
+                                        <td>Jun 2023</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Recent Projects</h3>
+                        <div class="projects-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Project Name</th>
+                                        <th>Client</th>
+                                        <th>Status</th>
+                                        <th>Progress</th>
+                                        <th>Deadline</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cloud Migration</td>
+                                        <td>TechCorp Inc.</td>
+                                        <td><span class="status-badge active">In Progress</span></td>
+                                        <td>75%</td>
+                                        <td>Dec 15, 2024</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>AI Implementation</td>
+                                        <td>Global Solutions</td>
+                                        <td><span class="status-badge active">In Progress</span></td>
+                                        <td>60%</td>
+                                        <td>Jan 30, 2025</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Data Analytics Platform</td>
+                                        <td>Innovation Labs</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td>100%</td>
+                                        <td>Nov 30, 2024</td>
+                                        <td>
+                                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Panel -->
+            <div class="panel-content" id="analytics-panel">
+                <div class="content-header">
+                    <h1>Analytics & Reports</h1>
+                    <div class="content-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i>
+                            Export All
+                        </button>
+                    </div>
+                </div>
+                <div id="analyticsContent">
+                    <!-- BD Performance Section -->
+                    <div class="analytics-section">
+                        <h2>BD Performance</h2>
+                        
+                        <!-- Lead Generation Trend -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Lead Generation Trend</h3>
+                                <div class="chart-controls">
+                                    <select class="chart-filter">
+                                        <option value="6months">Last 6 Months</option>
+                                        <option value="1year">Last Year</option>
+                                    </select>
+                                    <button class="chart-action" onclick="openChartDetail('leadGeneration')">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="leadGenerationChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Conversion Funnel -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Conversion Funnel</h3>
+                                <div class="chart-controls">
+                                    <button class="chart-action" onclick="openChartDetail('conversionFunnel')">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="conversionFunnelChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Lead Sources -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Lead Sources</h3>
+                                <div class="chart-controls">
+                                    <button class="chart-action" onclick="openChartDetail('leadSources')">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="leadSourcesChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Temperature Distribution -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Temperature Distribution</h3>
+                                <div class="chart-controls">
+                                    <button class="chart-action" onclick="openChartDetail('temperatureDistribution')">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="temperatureDistributionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BD Performance Analytics -->
+                    <div class="analytics-section">
+                        <h2>BD Performance Analytics</h2>
+                        
+                        <!-- BD Performance Overview -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>BD Performance Overview</h3>
+                                <div class="chart-controls">
+                                    <select class="chart-filter">
+                                        <option value="quarter">This Quarter</option>
+                                        <option value="year">This Year</option>
+                                    </select>
+                                    <button class="chart-action" onclick="openChartDetail('bdPerformance')">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="bdPerformanceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Summary Cards -->
+                    <div class="analytics-grid">
+                        <div class="analytics-summary">
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="summary-content">
+                                    <div class="summary-value">$2.4M</div>
+                                    <div class="summary-label">Total Revenue</div>
+                                    <div class="summary-change positive">+15.2%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="summary-content">
+                                    <div class="summary-value">1,247</div>
+                                    <div class="summary-label">Total Clients</div>
+                                    <div class="summary-change positive">+12.5%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <div class="summary-content">
+                                    <div class="summary-value">89</div>
+                                    <div class="summary-label">Active Deals</div>
+                                    <div class="summary-change positive">+8.3%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <div class="summary-content">
+                                    <div class="summary-value">87%</div>
+                                    <div class="summary-label">Conversion Rate</div>
+                                    <div class="summary-change positive">+3.2%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Revenue Trend Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Revenue Trend</h3>
+                            <div class="chart-controls">
+                                <select class="chart-filter">
+                                    <option value="6months">Last 6 Months</option>
+                                    <option value="1year">Last Year</option>
+                                    <option value="all">All Time</option>
+                                </select>
+                                <button class="chart-action" onclick="openChartDetail('revenue')">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container large">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                        <div class="chart-stats">
+                            <div class="stat-label">Average Monthly Revenue</div>
+                            <div class="stat-value">$400K</div>
+                        </div>
+                    </div>
+
+                    <!-- Deal Pipeline Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Deal Pipeline Funnel</h3>
+                            <div class="chart-controls">
+                                <button class="chart-action" onclick="openChartDetail('pipeline')">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="pipelineChart"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #6611cc;"></div>
+                                <span>Leads</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #3b82f6;"></div>
+                                <span>Qualified</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #8b5cf6;"></div>
+                                <span>Proposal</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #ec4899;"></div>
+                                <span>Closed Won</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lead Conversion Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Lead Conversion Rate</h3>
+                            <div class="chart-controls">
+                                <button class="chart-action" onclick="openChartDetail('conversion')">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="conversionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Client Health Distribution -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Client Health Distribution</h3>
+                            <div class="chart-controls">
+                                <button class="chart-action" onclick="openChartDetail('health')">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="healthChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Revenue Breakdown -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Revenue Breakdown by Service</h3>
+                            <div class="chart-controls">
+                                <button class="chart-action" onclick="openChartDetail('breakdown')">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="revenue-breakdown">
+                            <div class="revenue-item">
+                                <div class="revenue-label">Consulting</div>
+                                <div class="revenue-value">$850K</div>
+                                <div class="revenue-bar">
+                                    <div class="revenue-fill" style="width: 35%; background: #6611cc;"></div>
+                                </div>
+                            </div>
+                            <div class="revenue-item">
+                                <div class="revenue-label">Implementation</div>
+                                <div class="revenue-value">$620K</div>
+                                <div class="revenue-bar">
+                                    <div class="revenue-fill" style="width: 26%; background: #3b82f6;"></div>
+                                </div>
+                            </div>
+                            <div class="revenue-item">
+                                <div class="revenue-label">Support</div>
+                                <div class="revenue-value">$480K</div>
+                                <div class="revenue-bar">
+                                    <div class="revenue-fill" style="width: 20%; background: #8b5cf6;"></div>
+                                </div>
+                            </div>
+                            <div class="revenue-item">
+                                <div class="revenue-label">Training</div>
+                                <div class="revenue-value">$350K</div>
+                                <div class="revenue-bar">
+                                    <div class="revenue-fill" style="width: 15%; background: #ec4899;"></div>
+                                </div>
+                            </div>
+                            <div class="revenue-item">
+                                <div class="revenue-label">Other</div>
+                                <div class="revenue-value">$100K</div>
+                                <div class="revenue-bar">
+                                    <div class="revenue-fill" style="width: 4%; background: #f43f5e;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Client Retention -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Client Retention Rate</h3>
+                            <div class="chart-controls">
+                                <select class="chart-filter">
+                                    <option value="6months">Last 6 Months</option>
+                                    <option value="1year">Last Year</option>
+                                </select>
+                                <button class="chart-action" onclick="openChartDetail('retention')">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="retention-summary">
+                            <div class="retention-item">
+                                <div class="retention-label">New Clients</div>
+                                <div class="retention-value">234</div>
+                            </div>
+                            <div class="retention-item">
+                                <div class="retention-label">Retained Clients</div>
+                                <div class="retention-value">1,013</div>
+                            </div>
+                            <div class="retention-item">
+                                <div class="retention-label">Lost Clients</div>
+                                <div class="retention-value">45</div>
+                            </div>
+                            <div class="retention-item">
+                                <div class="retention-label">Retention Rate</div>
+                                <div class="retention-value">95.7%</div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="retentionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Partnership Section -->
+                <div class="analytics-section">
+                    <h2>Partnership</h2>
+                    
+                    <!-- GCP Fund Status -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>GCP Fund Status</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analyticsGcpFundChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Approval Success Rate -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Approval Success Rate</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analyticsApprovalChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- GCP Revenue Growth -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>GCP Revenue Growth</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analyticsRevenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- FSR Performance Metrics -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>FSR Performance Metrics</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analyticsFsrChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Support Level Distribution -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Support Level Distribution</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analyticsSupportChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Domain Expertise -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Domain Expertise</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analyticsDomainChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- FSR Utilization -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>FSR Utilization</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analyticsUtilizationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Client Retention Section -->
+                <div class="analytics-section">
+                    <h2>Client Retention</h2>
+                    
+                    <!-- Client Health Overview -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Client Health Overview</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analyticsHealthChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Client Retention Rate -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Client Retention Rate</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analyticsRetentionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Client Satisfaction Score -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Client Satisfaction Score</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analyticsSatisfactionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Revenue by Client Tier -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Revenue by Client Tier</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analyticsTierChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Ask Jays AI - Bottom Left -->
+    <div class="ask-jays-float" id="askBoxBtn">
+        <i class="fas fa-robot"></i>
+        <span>Ask Jays</span>
+    </div>
+
+    <!-- Ask Jays AI Modal -->
+    <div class="ask-box-modal" id="askBoxModal">
+        <div class="ask-box-header">
+            <h3><i class="fas fa-robot"></i> Ask Jays AI</h3>
+            <button class="ask-box-close" onclick="closeAskBox()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="ai-message">
+                        <i class="fas fa-robot"></i>
+                        <p>Hello! I'm Jays AI. How can I help you with your CRM data today?</p>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="aiQuery" placeholder="Ask about leads, deals, proposals, or any CRM data...">
+                    <button id="sendQuery">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Panel Switching Functionality - Optimized
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle navigation clicks
+            const navItems = document.querySelectorAll('.nav-item');
+            const panels = document.querySelectorAll('.panel-content');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const targetPanel = this.getAttribute('data-panel');
+                    
+                    // Remove active class from all nav items and panels
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    panels.forEach(panel => panel.classList.remove('active'));
+                    
+                    // Add active class to clicked nav item and corresponding panel
+                    this.classList.add('active');
+                    const targetPanelElement = document.getElementById(targetPanel + '-panel');
+                    if (targetPanelElement) {
+                        targetPanelElement.classList.add('active');
+                        
+                        // Only initialize charts for the active panel to improve performance
+                        setTimeout(() => {
+                            if (targetPanel === 'bd') {
+                                initializeBDAnalytics();
+                            } else if (targetPanel === 'partnership') {
+                                initializePartnershipAnalytics();
+                            } else if (targetPanel === 'client') {
+                                initializeClientAnalytics();
+                            } else if (targetPanel === 'analytics') {
+                                initializeMainAnalyticsCharts();
+                            }
+                        }, 100);
+                    }
+                });
+            });
+            
+            // Initialize Charts with Enhanced Visualizations
+            initializeAllCharts();
+            
+            // Auto-show analytics for testing - Optimized
+            setTimeout(() => {
+                console.log('Auto-initializing analytics...');
+                
+                // Only initialize visible charts to improve performance
+                const activePanel = document.querySelector('.panel-content.active');
+                if (activePanel) {
+                    const panelId = activePanel.id;
+                    
+                    if (panelId === 'bd-panel') {
+                        initializeBDAnalytics();
+                    } else if (panelId === 'partnership-panel') {
+                        initializePartnershipAnalytics();
+                    } else if (panelId === 'client-panel') {
+                        initializeClientAnalytics();
+                    } else if (panelId === 'analytics-panel') {
+                        initializeMainAnalyticsCharts();
+                    }
+                }
+                
+                // Don't auto-show all analytics sections to improve performance
+                // Only show when user clicks the Analytics button
+                console.log('Analytics optimized for performance');
+            }, 500); // Reduced timeout for faster loading
+        });
+        
+        // Toggle Analytics Functions - Optimized
+        function toggleBDAnalytics() {
+            const bdAnalytics = document.getElementById('bdAnalytics');
+            if (bdAnalytics.style.display === 'none') {
+                bdAnalytics.style.display = 'block';
+                // Only initialize if not already initialized
+                if (!bdAnalytics.dataset.initialized) {
+                    initializeBDAnalytics();
+                    bdAnalytics.dataset.initialized = 'true';
+                }
+            } else {
+                bdAnalytics.style.display = 'none';
+            }
+        }
+        
+        function togglePartnershipAnalytics() {
+            const partnershipAnalytics = document.getElementById('partnershipAnalytics');
+            if (partnershipAnalytics.style.display === 'none') {
+                partnershipAnalytics.style.display = 'block';
+                // Only initialize if not already initialized
+                if (!partnershipAnalytics.dataset.initialized) {
+                    initializePartnershipAnalytics();
+                    partnershipAnalytics.dataset.initialized = 'true';
+                }
+            } else {
+                partnershipAnalytics.style.display = 'none';
+            }
+        }
+        
+        function toggleClientAnalytics() {
+            const clientAnalytics = document.getElementById('clientAnalytics');
+            if (clientAnalytics.style.display === 'none') {
+                clientAnalytics.style.display = 'block';
+                // Only initialize if not already initialized
+                if (!clientAnalytics.dataset.initialized) {
+                    initializeClientAnalytics();
+                    clientAnalytics.dataset.initialized = 'true';
+                }
+            } else {
+                clientAnalytics.style.display = 'none';
+            }
+        }
+        
+        // Initialize BD Analytics Charts
+        function initializeBDAnalytics() {
+            // Lead Generation Trend
+            const leadGenCtx = document.getElementById('bdLeadGenerationChart');
+            if (leadGenCtx) {
+                new Chart(leadGenCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Leads Generated',
+                            data: [145, 167, 189, 203, 224, 247],
+                            borderColor: '#6611cc',
+                            backgroundColor: 'rgba(102, 17, 204, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Leads: ' + context.parsed.y;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { beginAtZero: true }
+                        }
+                    }
+                });
+            }
+            
+            // Conversion Funnel - Correct Funnel Shape
+            const funnelCtx = document.getElementById('bdConversionFunnelChart');
+            if (funnelCtx) {
+                new Chart(funnelCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Visitors', 'Leads', 'MQLs', 'SQLs', 'Customers'],
+                        datasets: [{
+                            data: [5000, 1247, 523, 156, 89],
+                            backgroundColor: ['#6611cc', '#3b82f6', '#8b5cf6', '#ec4899', '#10b981'],
+                            borderColor: ['#5511bb', '#2b72f6', '#7b4cf6', '#dc3889', '#0d9463'],
+                            borderWidth: 2,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.parsed.x + ' ' + context.label;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { beginAtZero: true }
+                        }
+                    }
+                });
+            }
+            
+            // Lead Sources
+            const sourcesCtx = document.getElementById('bdLeadSourcesChart');
+            if (sourcesCtx) {
+                new Chart(sourcesCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Website', 'Referral', 'Social Media', 'Email', 'Direct'],
+                        datasets: [{
+                            data: [342, 289, 198, 167, 156],
+                            backgroundColor: ['#6611cc', '#3b82f6', '#8b5cf6', '#ec4899', '#10b981'],
+                            borderColor: '#fff',
+                            borderWidth: 2,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                        return context.label + ': ' + context.parsed + ' (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Temperature Distribution
+            const tempCtx = document.getElementById('bdTemperatureChart');
+            if (tempCtx) {
+                new Chart(tempCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Hot', 'Warm', 'Cold', 'Frozen'],
+                        datasets: [{
+                            data: [89, 234, 156, 78],
+                            backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6', '#64748b'],
+                            borderColor: '#fff',
+                            borderWidth: 2,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                        return context.label + ': ' + context.parsed + ' (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Initialize Partnership Analytics Charts
+        function initializePartnershipAnalytics() {
+            // GCP Fund Status
+            const gcpFundCtx = document.getElementById('partnershipGcpFundChart');
+            if (gcpFundCtx) {
+                new Chart(gcpFundCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['DAF', 'PSF', 'MDF'],
+                        datasets: [{
+                            label: 'Applied',
+                            data: [45, 38, 52],
+                            backgroundColor: '#6611cc',
+                            borderColor: '#5511bb',
+                            borderWidth: 2,
+                            borderRadius: 8
+                        }, {
+                            label: 'Approved',
+                            data: [32, 28, 41],
+                            backgroundColor: '#10b981',
+                            borderColor: '#0d9463',
+                            borderWidth: 2,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': ' + context.parsed.y + ' applications';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { beginAtZero: true }
+                        }
+                    }
+                });
+            }
+            
+            // Approval Success Rate
+            const approvalCtx = document.getElementById('partnershipApprovalChart');
+            if (approvalCtx) {
+                new Chart(approvalCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Success Rate %',
+                            data: [68, 72, 75, 71, 78, 74],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 8,
+                            pointBackgroundColor: '#10b981',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Success Rate: ' + context.parsed.y + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // GCP Revenue Growth
+            const revenueCtx = document.getElementById('partnershipRevenueChart');
+            if (revenueCtx) {
+                new Chart(revenueCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'GCP Revenue ($K)',
+                            data: [180, 220, 265, 310, 380, 450],
+                            borderColor: '#6611cc',
+                            backgroundColor: 'rgba(102, 17, 204, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 8,
+                            pointBackgroundColor: '#6611cc',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Revenue: $' + context.parsed.y + 'K';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return '$' + value + 'K';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // FSR Performance Metrics
+            const fsrCtx = document.getElementById('partnershipFsrChart');
+            if (fsrCtx) {
+                new Chart(fsrCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Engagement', 'Conversion', 'Revenue', 'Satisfaction', 'Retention'],
+                        datasets: [{
+                            label: 'Current Quarter',
+                            data: [85, 78, 92, 88, 90],
+                            borderColor: '#6611cc',
+                            backgroundColor: 'rgba(102, 17, 204, 0.2)',
+                            borderWidth: 3,
+                            pointRadius: 5,
+                            pointHoverRadius: 8
+                        }, {
+                            label: 'Previous Quarter',
+                            data: [78, 72, 85, 82, 86],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            }
+                        },
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                max: 100
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Support Level Distribution
+            const supportCtx = document.getElementById('partnershipSupportChart');
+            if (supportCtx) {
+                new Chart(supportCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Basic', 'Standard', 'Premium', 'Enterprise'],
+                        datasets: [{
+                            data: [45, 78, 34, 23],
+                            backgroundColor: ['#6611cc', '#3b82f6', '#8b5cf6', '#ec4899'],
+                            borderColor: '#fff',
+                            borderWidth: 2,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                        return context.label + ': ' + context.parsed + ' FSRs (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Domain Expertise
+            const domainCtx = document.getElementById('partnershipDomainChart');
+            if (domainCtx) {
+                new Chart(domainCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Cloud', 'AI/ML', 'Data Analytics', 'Security', 'DevOps'],
+                        datasets: [{
+                            label: 'Expertise Level',
+                            data: [92, 78, 85, 88, 76],
+                            backgroundColor: '#6611cc',
+                            borderColor: '#5511bb',
+                            borderWidth: 2,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Expertise Level: ' + context.parsed.y + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // FSR Utilization
+            const utilizationCtx = document.getElementById('partnershipUtilizationChart');
+            if (utilizationCtx) {
+                new Chart(utilizationCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                        datasets: [{
+                            label: 'Utilization %',
+                            data: [75, 82, 88, 85],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 8,
+                            pointBackgroundColor: '#3b82f6',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Utilization: ' + context.parsed.y + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Initialize Client Analytics Charts
+        function initializeClientAnalytics() {
+            // Client Health Overview
+            const healthCtx = document.getElementById('clientHealthChart');
+            if (healthCtx) {
+                new Chart(healthCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Excellent', 'Good', 'Fair', 'Poor'],
+                        datasets: [{
+                            data: [45, 78, 34, 12],
+                            backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444'],
+                            borderColor: '#fff',
+                            borderWidth: 2,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                        return context.label + ': ' + context.parsed + ' clients (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Client Retention Rate
+            const retentionCtx = document.getElementById('clientRetentionChart');
+            if (retentionCtx) {
+                new Chart(retentionCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Retention Rate %',
+                            data: [94.2, 94.5, 94.8, 95.1, 95.4, 95.7],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 8,
+                            pointBackgroundColor: '#10b981',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2
+                        }, {
+                            label: 'Industry Average %',
+                            data: [89, 89, 89, 89, 89, 89],
+                            borderColor: '#64748b',
+                            borderDash: [5, 5],
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': ' + context.parsed.y + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: false,
+                                min: 85,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Client Satisfaction Score
+            const satisfactionCtx = document.getElementById('clientSatisfactionChart');
+            if (satisfactionCtx) {
+                new Chart(satisfactionCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Satisfaction Score',
+                            data: [4.2, 4.3, 4.5, 4.4, 4.6, 4.7],
+                            backgroundColor: '#10b981',
+                            borderColor: '#0d9463',
+                            borderWidth: 2,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Satisfaction: ' + context.parsed.y + '/5.0';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: true,
+                                max: 5,
+                                ticks: {
+                                    stepSize: 0.5,
+                                    callback: function(value) {
+                                        return value.toFixed(1);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Revenue by Client Tier
+            const tierCtx = document.getElementById('clientTierChart');
+            if (tierCtx) {
+                new Chart(tierCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Enterprise', 'Mid-Market', 'Small Business', 'Startup'],
+                        datasets: [{
+                            data: [850000, 620000, 480000, 350000],
+                            backgroundColor: ['#6611cc', '#3b82f6', '#8b5cf6', '#ec4899'],
+                            borderColor: '#fff',
+                            borderWidth: 2,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                        return context.label + ': $' + (context.parsed / 1000) + 'K (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Initialize Main Analytics Charts
+        function initializeMainAnalyticsCharts() {
+            // Analytics Partnership Charts
+            initializeAnalyticsPartnershipCharts();
+            
+            // Analytics Client Retention Charts
+            initializeAnalyticsClientRetentionCharts();
+        }
+        
+        // Initialize Analytics Partnership Charts
+        function initializeAnalyticsPartnershipCharts() {
+            // GCP Fund Status
+            const gcpFundCtx = document.getElementById('analyticsGcpFundChart');
+            if (gcpFundCtx) {
+                new Chart(gcpFundCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['DAF', 'PSF', 'MDF'],
+                        datasets: [{
+                            label: 'Applied',
+                            data: [45, 38, 52],
+                            backgroundColor: '#6611cc',
+                            borderColor: '#5511bb',
+                            borderWidth: 2,
+                            borderRadius: 8
+                        }, {
+                            label: 'Approved',
+                            data: [32, 28, 41],
+                            backgroundColor: '#10b981',
+                            borderColor: '#0d9463',
+                            borderWidth: 2,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': ' + context.parsed.y + ' applications';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { beginAtZero: true }
+                        }
+                    }
+                });
+            }
+            
+            // Approval Success Rate
+            const approvalCtx = document.getElementById('analyticsApprovalChart');
+            if (approvalCtx) {
+                new Chart(approvalCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Success Rate %',
+                            data: [68, 72, 75, 71, 78, 74],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Success Rate: ' + context.parsed.y + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // GCP Revenue Growth
+            const revenueCtx = document.getElementById('analyticsRevenueChart');
+            if (revenueCtx) {
+                new Chart(revenueCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'GCP Revenue ($K)',
+                            data: [180, 220, 265, 310, 380, 450],
+                            borderColor: '#6611cc',
+                            backgroundColor: 'rgba(102, 17, 204, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Revenue: $' + context.parsed.y + 'K';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return '$' + value + 'K';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // FSR Performance Metrics
+            const fsrCtx = document.getElementById('analyticsFsrChart');
+            if (fsrCtx) {
+                new Chart(fsrCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Engagement', 'Conversion', 'Revenue', 'Satisfaction', 'Retention'],
+                        datasets: [{
+                            label: 'Current Quarter',
+                            data: [85, 78, 92, 88, 90],
+                            borderColor: '#6611cc',
+                            backgroundColor: 'rgba(102, 17, 204, 0.2)',
+                            borderWidth: 3,
+                            pointRadius: 5,
+                            pointHoverRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            }
+                        },
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                max: 100
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Support Level Distribution
+            const supportCtx = document.getElementById('analyticsSupportChart');
+            if (supportCtx) {
+                new Chart(supportCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Basic', 'Standard', 'Premium', 'Enterprise'],
+                        datasets: [{
+                            data: [45, 78, 34, 23],
+                            backgroundColor: ['#6611cc', '#3b82f6', '#8b5cf6', '#ec4899'],
+                            borderColor: '#fff',
+                            borderWidth: 2,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                        return context.label + ': ' + context.parsed + ' FSRs (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Domain Expertise
+            const domainCtx = document.getElementById('analyticsDomainChart');
+            if (domainCtx) {
+                new Chart(domainCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Cloud', 'AI/ML', 'Data Analytics', 'Security', 'DevOps'],
+                        datasets: [{
+                            label: 'Expertise Level',
+                            data: [92, 78, 85, 88, 76],
+                            backgroundColor: '#6611cc',
+                            borderColor: '#5511bb',
+                            borderWidth: 2,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Expertise Level: ' + context.parsed.y + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // FSR Utilization
+            const utilizationCtx = document.getElementById('analyticsUtilizationChart');
+            if (utilizationCtx) {
+                new Chart(utilizationCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                        datasets: [{
+                            label: 'Utilization %',
+                            data: [75, 82, 88, 85],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Utilization: ' + context.parsed.y + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Initialize Analytics Client Retention Charts
+        function initializeAnalyticsClientRetentionCharts() {
+            // Client Health Overview
+            const healthCtx = document.getElementById('analyticsHealthChart');
+            if (healthCtx) {
+                new Chart(healthCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Excellent', 'Good', 'Fair', 'Poor'],
+                        datasets: [{
+                            data: [45, 78, 34, 12],
+                            backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444'],
+                            borderColor: '#fff',
+                            borderWidth: 2,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                        return context.label + ': ' + context.parsed + ' clients (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Client Retention Rate
+            const retentionCtx = document.getElementById('analyticsRetentionChart');
+            if (retentionCtx) {
+                new Chart(retentionCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Retention Rate %',
+                            data: [94.2, 94.5, 94.8, 95.1, 95.4, 95.7],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 8
+                        }, {
+                            label: 'Industry Average %',
+                            data: [89, 89, 89, 89, 89, 89],
+                            borderColor: '#64748b',
+                            borderDash: [5, 5],
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': ' + context.parsed.y + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: false,
+                                min: 85,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Client Satisfaction Score
+            const satisfactionCtx = document.getElementById('analyticsSatisfactionChart');
+            if (satisfactionCtx) {
+                new Chart(satisfactionCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Satisfaction Score',
+                            data: [4.2, 4.3, 4.5, 4.4, 4.6, 4.7],
+                            backgroundColor: '#10b981',
+                            borderColor: '#0d9463',
+                            borderWidth: 2,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Satisfaction: ' + context.parsed.y + '/5.0';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: true,
+                                max: 5,
+                                ticks: {
+                                    stepSize: 0.5,
+                                    callback: function(value) {
+                                        return value.toFixed(1);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Revenue by Client Tier
+            const tierCtx = document.getElementById('analyticsTierChart');
+            if (tierCtx) {
+                new Chart(tierCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Enterprise', 'Mid-Market', 'Small Business', 'Startup'],
+                        datasets: [{
+                            data: [850000, 620000, 480000, 350000],
+                            backgroundColor: ['#6611cc', '#3b82f6', '#8b5cf6', '#ec4899'],
+                            borderColor: '#fff',
+                            borderWidth: 2,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 15 }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                        return context.label + ': $' + (context.parsed / 1000) + 'K (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        function initializeAllCharts() {
+            // Executive Dashboard Charts
+            
+            // Revenue Trend Chart - Enhanced
+            const revenueCtx = document.getElementById('revenueChart');
+            if (revenueCtx) {
+                new Chart(revenueCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Revenue',
+                            data: [320000, 350000, 380000, 420000, 450000, 480000],
+                            borderColor: '#6611cc',
+                            backgroundColor: 'rgba(102, 17, 204, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 8,
+                            pointBackgroundColor: '#6611cc',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Revenue: $' + context.parsed.y.toLocaleString();
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return '$' + (value / 1000) + 'K';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Deal Pipeline Funnel - Enhanced
+            const pipelineCtx = document.getElementById('pipelineChart');
+            if (pipelineCtx) {
+                new Chart(pipelineCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Leads', 'Qualified', 'Proposal', 'Closed Won'],
+                        datasets: [{
+                            data: [1247, 523, 156, 89],
+                            backgroundColor: ['#6611cc', '#3b82f6', '#8b5cf6', '#ec4899'],
+                            borderColor: ['#5511bb', '#2b72f6', '#7b4cf6', '#dc3889'],
+                            borderWidth: 2,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.parsed.x + ' deals';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Lead Conversion Rate - Enhanced
+            const conversionCtx = document.getElementById('conversionChart');
+            if (conversionCtx) {
+                new Chart(conversionCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Conversion Rate %',
+                            data: [18.5, 20.2, 22.1, 23.8, 24.5, 24.8],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 8,
+                            pointBackgroundColor: '#3b82f6',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Conversion Rate: ' + context.parsed.y + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 30,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Client Health Distribution - Scatter Plot
+            const healthCtx = document.getElementById('healthChart');
+            if (healthCtx) {
+                new Chart(healthCtx, {
+                    type: 'scatter',
+                    data: {
+                        datasets: [{
+                            label: 'Excellent (9-10)',
+                            data: Array.from({length: 45}, () => ({
+                                x: Math.random() * 10,
+                                y: 9 + Math.random()
+                            })),
+                            backgroundColor: '#10b981',
+                            pointRadius: 6
+                        }, {
+                            label: 'Good (7-8)',
+                            data: Array.from({length: 78}, () => ({
+                                x: Math.random() * 10,
+                                y: 7 + Math.random() * 2
+                            })),
+                            backgroundColor: '#3b82f6',
+                            pointRadius: 6
+                        }, {
+                            label: 'Fair (5-6)',
+                            data: Array.from({length: 34}, () => ({
+                                x: Math.random() * 10,
+                                y: 5 + Math.random() * 2
+                            })),
+                            backgroundColor: '#f59e0b',
+                            pointRadius: 6
+                        }, {
+                            label: 'Poor (0-4)',
+                            data: Array.from({length: 12}, () => ({
+                                x: Math.random() * 10,
+                                y: Math.random() * 4
+                            })),
+                            backgroundColor: '#ef4444',
+                            pointRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Client Engagement Score'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    display: true,
+                                    text: 'Health Score'
+                                },
+                                min: 0,
+                                max: 10
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Revenue Breakdown - Enhanced Pie Chart
+            const breakdownCtx = document.getElementById('breakdownChart');
+            if (breakdownCtx) {
+                new Chart(breakdownCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Consulting', 'Implementation', 'Support', 'Training', 'Other'],
+                        datasets: [{
+                            data: [850000, 620000, 480000, 350000, 100000],
+                            backgroundColor: ['#6611cc', '#3b82f6', '#8b5cf6', '#ec4899', '#f43f5e'],
+                            borderColor: '#fff',
+                            borderWidth: 2,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 15,
+                                    font: { size: 12 }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                        return context.label + ': $' + (context.parsed / 1000) + 'K (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Client Retention Rate - Enhanced Line Chart
+            const retentionCtx = document.getElementById('retentionChart');
+            if (retentionCtx) {
+                new Chart(retentionCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Retention Rate %',
+                            data: [94.2, 94.5, 94.8, 95.1, 95.4, 95.7],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointHoverRadius: 8,
+                            pointBackgroundColor: '#10b981',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2
+                        }, {
+                            label: 'Industry Average %',
+                            data: [89, 89, 89, 89, 89, 89],
+                            borderColor: '#64748b',
+                            borderDash: [5, 5],
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': ' + context.parsed.y + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                min: 85,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

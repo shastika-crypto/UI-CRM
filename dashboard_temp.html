@@ -1,0 +1,622 @@
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Vertical Navigation Panel -->
+        <nav class="vertical-nav">
+            <div class="nav-section">
+                <div class="nav-title">Main Panels</div>
+                <div class="nav-item active" data-panel="executive">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Executive Dashboard</span>
+                </div>
+                <div class="nav-item" data-panel="bd">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Business Development</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+                <div class="nav-item" data-panel="partnership">
+                    <i class="fas fa-handshake"></i>
+                    <span>Partnership</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+                <div class="nav-item" data-panel="client">
+                    <i class="fas fa-users"></i>
+                    <span>Client Relation</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+                <div class="nav-item" data-panel="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics & Reports</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sub-Panel Navigation -->
+        <nav class="sub-panel-nav" id="subPanelNav">
+            <!-- Dynamic sub-panels will be loaded here -->
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            <!-- Executive Dashboard Content -->
+            <div class="panel-content active" id="executive-panel">
+                <div class="content-header">
+                    <h1>Executive Dashboard</h1>
+                    <div class="content-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i>
+                            Export Report
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-cog"></i>
+                            Customize
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Executive KPIs -->
+                <div class="executive-kpis">
+                    <div class="kpi-card">
+                        <div class="kpi-icon leads">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-value">1,247</div>
+                            <div class="kpi-label">Total Leads</div>
+                            <div class="kpi-change positive">+12.5%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon deals">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-value">89</div>
+                            <div class="kpi-label">Active Deals</div>
+                            <div class="kpi-change positive">+8.3%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon value">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-value">$2.4M</div>
+                            <div class="kpi-label">Pipeline Value</div>
+                            <div class="kpi-change positive">+15.2%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon health">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-value">8.7/10</div>
+                            <div class="kpi-label">Client Health</div>
+                            <div class="kpi-change positive">+0.3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Lead Conversion Trend</h3>
+                            <button class="chart-action" onclick="openChartDetail('leads')">
+                                <i class="fas fa-expand"></i> View Details
+                            </button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="leadsChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Deal Pipeline</h3>
+                            <button class="chart-action" onclick="openChartDetail('deals')">
+                                <i class="fas fa-expand"></i> View Details
+                            </button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="dealsChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Partnership Distribution</h3>
+                            <button class="chart-action" onclick="openChartDetail('partnership')">
+                                <i class="fas fa-expand"></i> View Details
+                            </button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="partnershipChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Client Health Overview</h3>
+                            <button class="chart-action" onclick="openChartDetail('health')">
+                                <i class="fas fa-expand"></i> View Details
+                            </button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="healthChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Highlights -->
+                <div class="highlights-section">
+                    <h2>Executive Highlights</h2>
+                    <div class="highlights-grid">
+                        <div class="highlight-card">
+                            <h3><i class="fas fa-trophy"></i> Key Wins</h3>
+                            <ul>
+                                <li>Closed $500K deal with ABC Corp</li>
+                                <li>New partnership with Global Tech</li>
+                                <li>15% increase in lead conversion</li>
+                                <li>3 new GCP opportunities this month</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Risks</h3>
+                            <ul>
+                                <li>3 deals at risk of delay</li>
+                                <li>Client health declining in EU region</li>
+                                <li>Partnership renewal pending</li>
+                                <li>FSR engagement below target</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <h3><i class="fas fa-rocket"></i> Growth Opportunities</h3>
+                            <ul>
+                                <li>45 warm leads in pipeline</li>
+                                <li>2 new market opportunities</li>
+                                <li>Potential upsell worth $1.2M</li>
+                                <li>Expansion into healthcare sector</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Development Panel -->
+            <div class="panel-content" id="bd-panel">
+                <div class="content-header">
+                    <h1>Business Development</h1>
+                    <div class="content-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            New Lead
+                        </button>
+                    </div>
+                </div>
+                <div class="bd-search">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search leads, deals, partnerships...">
+                        <select class="filter-select">
+                            <option value="">All Tags</option>
+                            <option value="bd">BD</option>
+                            <option value="gcp">GCP</option>
+                            <option value="wall-labs">Wall Labs</option>
+                            <option value="fsr">FSR</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="bdContent">
+                    <!-- BD sub-modules will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Partnership Panel -->
+            <div class="panel-content" id="partnership-panel">
+                <div class="content-header">
+                    <h1>Partnership</h1>
+                    <div class="content-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            New Partnership
+                        </button>
+                    </div>
+                </div>
+                <div class="partnership-search">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search partnerships, FSRs, opportunities...">
+                        <select class="filter-select">
+                            <option value="">All Types</option>
+                            <option value="gcp">GCP</option>
+                            <option value="fsr">FSR</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="partnershipContent">
+                    <!-- Partnership sub-modules will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Client Relation Panel -->
+            <div class="panel-content" id="client-panel">
+                <div class="content-header">
+                    <h1>Client Relation</h1>
+                    <div class="content-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            New Client
+                        </button>
+                    </div>
+                </div>
+                <div class="client-search">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search clients, projects...">
+                        <select class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="live">Live Projects</option>
+                            <option value="completed">Completed Projects</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="clientContent">
+                    <!-- Client relation sub-modules will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Analytics Panel -->
+            <div class="panel-content" id="analytics-panel">
+                <div class="content-header">
+                    <h1>Analytics & Reports</h1>
+                    <div class="content-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i>
+                            Export All
+                        </button>
+                    </div>
+                </div>
+                <div id="analyticsContent">
+                    <!-- Analytics content will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Ask Jays AI - Bottom Left -->
+    <div class="ask-jays-float" id="askBoxBtn">
+        <i class="fas fa-robot"></i>
+        <span>Ask Jays</span>
+    </div>
+
+    <!-- Ask Jays AI Modal -->
+    <div class="ask-box-modal" id="askBoxModal">
+        <div class="ask-box-header">
+            <h3><i class="fas fa-robot"></i> Ask Jays AI</h3>
+            <button class="ask-box-close" onclick="closeAskBox()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="ai-message">
+                        <i class="fas fa-robot"></i>
+                        <p>Hello! I'm Jays AI. How can I help you with your CRM data today?</p>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="aiQuery" placeholder="Ask about leads, deals, proposals, or any CRM data...">
+                    <button id="sendQuery">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+        
+        <div class="header-center">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search across all modules...">
+                <button class="search-btn"><i class="fas fa-filter"></i></button>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <!-- Small TJ CRM Icon -->
+            <div class="crm-icon-small">
+                <span class="crm-text">TJ CRM</span>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name">Admin User</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Vertical Navigation Panel -->
+        <nav class="vertical-nav">
+            <div class="nav-section">
+                <div class="nav-title">Main</div>
+                <div class="nav-item active" onclick="navigateToPanel('executive-dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Executive Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="navigateToPanel('business-development')">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Business Development</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+                <div class="nav-item" onclick="navigateToPanel('partnership')">
+                    <i class="fas fa-handshake"></i>
+                    <span>Partnership</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+                <div class="nav-item" onclick="navigateToPanel('client-relation')">
+                    <i class="fas fa-users"></i>
+                    <span>Client Relation</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+                <div class="nav-item" onclick="navigateToPanel('analytics')">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics & Reports</span>
+                    <i class="fas fa-chevron-right nav-arrow"></i>
+                </div>
+            </div>    
+            </div>
+        </nav>
+
+        <!-- Sub-Panel Navigation -->
+        <nav class="sub-panel-nav" id="subPanelNav">
+            <!-- Dynamic sub-panels will be loaded here -->
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            <!-- Executive Dashboard Content -->
+            <div class="panel-content" id="executive-panel">
+                <div class="content-header">
+                    <h1>Executive Dashboard</h1>
+                    <div class="content-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i>
+                            Export Report
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-cog"></i>
+                            Customize
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Analytics Cover Section -->
+                <div class="analytics-cover">
+                    <div class="cover-header">
+                        <h1>Welcome back, John Doe</h1>
+                        <p>Here's what's happening with your business today</p>
+                    </div>
+                    
+                    <div class="analytics-cards">
+                        <div class="analytics-card">
+                            <div class="card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-value">156</div>
+                                <div class="card-label">Total Leads</div>
+                                <div class="card-change positive">+12.5%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <div class="card-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-value">42</div>
+                                <div class="card-label">Active Deals</div>
+                                <div class="card-change positive">+8.3%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <div class="card-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-value">$2.4M</div>
+                                <div class="card-label">Pipeline Value</div>
+                                <div class="card-change positive">+15.2%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <div class="card-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-value">8.7/10</div>
+                                <div class="card-label">Client Health</div>
+                                <div class="card-change positive">+0.3</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Total Leads</h3>
+                            <div class="kpi-value">1,247</div>
+                            <div class="kpi-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                12.5% from last month
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Active Deals</h3>
+                            <div class="kpi-value">89</div>
+                            <div class="kpi-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                8.3% from last month
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Total Deal Value</h3>
+                            <div class="kpi-value">$2.4M</div>
+                            <div class="kpi-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                23.1% from last month
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Client Health</h3>
+                            <div class="kpi-value">8.2/10</div>
+                            <div class="kpi-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                0.5 from last month
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Revenue Trend</h3>
+                            <button class="chart-action">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="revenueTrendChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Deal Pipeline Funnel</h3>
+                            <button class="chart-action">
+                                View Details
+                            </button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="dealPipelineFunnelChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Highlights -->
+                <div class="highlights-section">
+                    <h2>Executive Highlights</h2>
+                    <div class="highlights-grid">
+                        <div class="highlight-card">
+                            <h3><i class="fas fa-trophy"></i> Key Wins</h3>
+                            <ul>
+                                <li>Closed $500K deal with ABC Corp</li>
+                                <li>New partnership with Global Tech</li>
+                                <li>15% increase in lead conversion</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Risks</h3>
+                            <ul>
+                                <li>3 deals at risk of delay</li>
+                                <li>Client health declining in EU region</li>
+                                <li>Partnership renewal pending</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <h3><i class="fas fa-rocket"></i> Growth Opportunities</h3>
+                            <ul>
+                                <li>45 warm leads in pipeline</li>
+                                <li>2 new market opportunities</li>
+                                <li>Potential upsell worth $1.2M</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ask Jays AI - Bottom Left -->
+    <div class="ask-jays-float" id="askBoxBtn">
+        <i class="fas fa-robot"></i>
+        <span>Ask Jays</span>
+    </div>
+
+    <!-- Ask Jays AI Modal -->
+    <div class="ask-box-modal" id="askBoxModal">
+        <div class="ask-box-header">
+            <h3><i class="fas fa-robot"></i> Ask Jays AI</h3>
+            <button class="ask-box-close" onclick="closeAskBox()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="ai-message">
+                        <i class="fas fa-robot"></i>
+                        <p>Hello! I'm Jays AI. How can I help you with your CRM data today?</p>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="aiQuery" placeholder="Ask about leads, deals, proposals, or any CRM data...">
+                    <button id="sendQuery">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

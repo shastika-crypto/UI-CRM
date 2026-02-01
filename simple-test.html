@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techjays CRM - Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f0f23;
+            color: white;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .section {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .card {
+            background: #252542;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        .kpi {
+            font-size: 24px;
+            font-weight: bold;
+            color: #6366f1;
+            margin: 10px 0;
+        }
+        .chart-container {
+            height: 300px;
+            background: #252542;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a0a0b8;
+        }
+        .status {
+            background: #10b981;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        .tag {
+            background: #3b82f6;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-right: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        th {
+            background: #252542;
+            font-weight: bold;
+        }
+        .btn {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #8b5cf6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Techjays CRM - Combined Landing & Dashboard</h1>
+            <p>Welcome back, John Doe - Here's what's happening with your business today</p>
+        </div>
+
+        <!-- Quick Access Tiles -->
+        <div class="section">
+            <h2>🎯 Quick Access</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>📊 Executive Dashboard</h3>
+                    <p>Complete analytics and insights</p>
+                    <button class="btn">Open Dashboard</button>
+                </div>
+                <div class="card">
+                    <h3>💼 Business Development</h3>
+                    <p>Leads, Deals, and Proposals</p>
+                    <div><span class="tag">156 Leads</span><span class="tag">42 Deals</span></div>
+                    <button class="btn">Open Module</button>
+                </div>
+                <div class="card">
+                    <h3>🤝 Partnership</h3>
+                    <p>GCP and FSR Management</p>
+                    <div><span class="tag">12 GCP</span><span class="tag">8 FSR</span></div>
+                    <button class="btn">Open Module</button>
+                </div>
+                <div class="card">
+                    <h3>👥 Client Relation</h3>
+                    <p>Farming and Client Management</p>
+                    <div><span class="tag">24 Clients</span><span class="tag">8.7/10 Health</span></div>
+                    <button class="btn">Open Module</button>
+                </div>
+                <div class="card">
+                    <h3>📈 Analytics & Reports</h3>
+                    <p>Performance metrics and insights</p>
+                    <div><span class="tag">15 Reports</span><span class="tag">Real-time</span></div>
+                    <button class="btn">Open Module</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="section">
+            <h2>📊 Key Performance Indicators</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>👥 Total Leads</h3>
+                    <div class="kpi">156</div>
+                    <div class="status">+12.5%</div>
+                    <p>From last month</p>
+                </div>
+                <div class="card">
+                    <h3>🤝 Active Deals</h3>
+                    <div class="kpi">42</div>
+                    <div class="status">+8.3%</div>
+                    <p>From last month</p>
+                </div>
+                <div class="card">
+                    <h3>💰 Pipeline Value</h3>
+                    <div class="kpi">$2.4M</div>
+                    <div class="status">+15.2%</div>
+                    <p>From last month</p>
+                </div>
+                <div class="card">
+                    <h3>❤️ Client Health</h3>
+                    <div class="kpi">8.7/10</div>
+                    <div class="status">+0.3</div>
+                    <p>From last month</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="section">
+            <h2>📈 Analytics Dashboard</h2>
+            <div class="grid">
+                <div>
+                    <h3>Revenue Trend</h3>
+                    <div class="chart-container">
+                        📈 Revenue Trend Chart (Aug-Jan)<br>
+                        Actual vs Target Revenue
+                    </div>
+                </div>
+                <div>
+                    <h3>Deal Pipeline Funnel</h3>
+                    <div class="chart-container">
+                        📊 Deal Pipeline Chart<br>
+                        Lead → Qualified → Proposal → Negotiation → Closed Won
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Tables -->
+        <div class="section">
+            <h2>📋 Recent Activity</h2>
+            <div class="grid">
+                <div>
+                    <h3>🌐 GCP Opportunities</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TAGS</th>
+                                <th>Opportunities</th>
+                                <th>Deal Size</th>
+                                <th>FSR Name</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="tag">GCP</span></td>
+                                <td>TechCorp Inc.</td>
+                                <td>$250K</td>
+                                <td>Sarah Johnson</td>
+                                <td><span class="status">Approved</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag">GCP</span></td>
+                                <td>Innovation Labs</td>
+                                <td>$180K</td>
+                                <td>Michael Chen</td>
+                                <td><span class="status">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div>
+                    <h3>👥 FSR Directory</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TAGS</th>
+                                <th>FSR Name</th>
+                                <th>Role</th>
+                                <th>Company</th>
+                                <th>Support</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="tag">FSR</span></td>
+                                <td>Emily Rodriguez</td>
+                                <td>Technical Lead</td>
+                                <td>TechCorp Inc.</td>
+                                <td><span class="status">Premium</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag">FSR</span></td>
+                                <td>David Kim</td>
+                                <td>Solution Architect</td>
+                                <td>Innovation Labs</td>
+                                <td><span class="status">Standard</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div class="section">
+            <h2>✅ System Status</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>🎯 Landing Page</h3>
+                    <div class="status">WORKING</div>
+                    <p>Combined with Executive Dashboard</p>
+                </div>
+                <div class="card">
+                    <h3>📊 Dashboard</h3>
+                    <div class="status">WORKING</div>
+                    <p>Full navigation and modules</p>
+                </div>
+                <div class="card">
+                    <h3>🔐 Login</h3>
+                    <div class="status">WORKING</div>
+                    <p>Authentication system</p>
+                </div>
+                <div class="card">
+                    <h3>🤖 Ask Jays AI</h3>
+                    <div class="status">WORKING</div>
+                    <p>AI assistant ready</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
